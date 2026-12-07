@@ -33,7 +33,7 @@ Every tool works the same way: POST https://mcp.endzoneapi.com/v1/<tool>, JSON i
 ## EndzoneAPI at a glance
 
 - NFL data and odds API: NFL player props by sportsbook since 2023, plus play-by-play with EPA, stats and odds. REST and MCP.
-- 30 tools (29 on the free plan; get_prop_projections needs a paid plan). Each call costs 1 to 25 credits; the table below has every price.
+- 34 tools (33 on the free plan; get_prop_projections needs a paid plan). Each call costs 1 to 25 credits; the table below has every price.
 - Free: 500 credits every month, no card. Plans: Starter $19/month (10,000 credits), Pro $49/month (30,000 credits), Scale $149/month (125,000 credits), Business $299/month (300,000 credits). Top-ups: 400 credits per $1, from $5.
 - MCP server: https://mcp.endzoneapi.com/mcp?key=YOUR_API_KEY (or the key in an `x-api-key` header; Claude and ChatGPT connect with a sign-in instead)
 - REST: POST https://mcp.endzoneapi.com/v1/<tool> with your key in an `x-api-key` header and the arguments as a JSON body.
@@ -44,9 +44,9 @@ Every tool works the same way: POST https://mcp.endzoneapi.com/v1/<tool>, JSON i
 
 | Credits | Tools |
 | --- | --- |
-| 1 | list_teams |
+| 1 | list_teams, get_data_status |
 | 2 | get_standings, get_schedule, search_players, get_injuries, get_depth_chart |
-| 5 | get_games, get_team_stats, get_player_stats, get_player_leaders, get_snap_counts, get_advanced_stats, get_fourth_down, get_playoff_projections, get_live_win_probability, get_game_probabilities |
+| 5 | get_games, get_team_stats, get_player_stats, get_player_leaders, get_snap_counts, get_advanced_stats, get_fourth_down, get_playoff_projections, get_live_win_probability, get_game_probabilities, get_line_at_time, get_rest_and_travel, get_bracket_forecast |
 | 10 | get_plays, get_odds, get_game_detail, get_head_to_head, get_player_props, get_alt_lines, get_prop_history, get_prop_movement, get_alt_player_props, get_market_odds, get_prop_probabilities |
 | 25 | get_prop_projections (paid plans), get_line_movement, get_prop_backtest |
 
@@ -184,7 +184,7 @@ Every tool is `POST /v1/{tool}` with a JSON body.
 - **Google Sheets:** `=SDHQ("endzoneapi","list_teams")` fills a live table: https://sportsdatahq.com/sheets?utm_source=github&utm_medium=readme&utm_campaign=endzoneapi-mcp
 - **REST:** `POST https://mcp.endzoneapi.com/v1/<tool>` with an `x-api-key` header: https://endzoneapi.com/docs?utm_source=github&utm_medium=readme&utm_campaign=endzoneapi-mcp
 
-## Tools (30)
+## Tools (34)
 
 Every tool with its credit cost is in the table near the top of this README. The descriptions below cover most of them.
 
@@ -216,6 +216,10 @@ Every tool with its credit cost is in the table near the top of this README. The
 | `get_game_probabilities` | What the market thinks of a game: average implied and fair probability for the moneyline, spreads and totals |
 | `get_prop_probabilities` | What the market thinks of a game's player props: average implied and fair probability for each player and line |
 | `get_prop_backtest` | How often a kind of player prop hit against what the market implied, by your filters, since 2023 |
+| `get_line_at_time` | A sportsbook's line at a given moment against the close, for a game or a player prop |
+| `get_rest_and_travel` | A team's rest days, back-to-backs and travel, game by game |
+| `get_bracket_forecast` | Each NFL team's chance to reach every playoff round and win the Super Bowl, from a season simulation |
+| `get_data_status` | How fresh each dataset is: last updated, update cadence and status |
 
 ## Data
 
