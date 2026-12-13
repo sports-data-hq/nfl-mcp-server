@@ -1,6 +1,6 @@
 ---
 name: nfl-dfs-lineup
-description: "Use when someone has an NFL daily fantasy slate and wants lineups built: 'build my DraftKings lineup', 'here is the salary file, make a lineup under the cap', 'FanDuel lineup for Sunday', 'optimize with a QB stack', 'cheap flex plays', 'value at RB', 'projections for the main slate', 'one lineup with a bring-back'. Builds lineups under the cap from the user's salary file using the market's per-player projection (prop medians as fantasy points). Also for bare follow-ups with no names: load this skill first, then ask for what is missing, rather than answering from memory. Not for entry fees, contest choice or how much to play, which it will not advise, and not for season-long start/sit (see nfl-fantasy-start-sit) or prop research (see nfl-player-props-research). Needs the salary file pasted."
+description: "Use when someone has an NFL daily fantasy slate and wants lineups built: 'build my daily fantasy lineup', 'here is the salary file, make a lineup under the cap', 'Sunday slate lineup', 'optimize with a QB stack', 'cheap flex plays', 'value at RB', 'projections for the main slate', 'one lineup with a bring-back'. Builds lineups under the cap from the user's salary file using the market's per-player projection (prop medians as fantasy points). Also for bare follow-ups with no names: load this skill first, then ask for what is missing, rather than answering from memory. Not for entry fees, contest choice or how much to play, which it will not advise, and not for season-long start/sit (see nfl-fantasy-start-sit) or prop research (see nfl-player-props-research). Needs the salary file pasted."
 metadata:
   version: 1.0.0
   author: SportsDataHQ
@@ -13,7 +13,7 @@ DFS lineup building is a salary-cap knapsack: maximize projected points under th
 ## Before you start
 - For anything across games, seasons or players, apply the data checks in data-pipeline first (ids from search, the season convention, one league, enough data).
 - Tools come from the EndzoneAPI MCP server. `season` is the year the season starts; `week` is the NFL week. Player ids are GSIS ids from `search_players`; snap counts use the PFR id that `search_players` also returns.
-- Required from the user: the salary file (name, position, team, salary, and game if available), the cap, the roster slots and the scoring. DraftKings classic is usually QB, 2 RB, 3 WR, TE, FLEX, DST at 50,000 with full PPR and bonuses; FanDuel differs. Confirm what the user's site uses; never assume.
+- Required from the user: the salary file (name, position, team, salary, and game if available), the cap, the roster slots and the scoring. Classic daily fantasy is usually QB, 2 RB, 3 WR, TE, FLEX, DST at 50,000 with full PPR and bonuses; other sites differ. Confirm what the user's site uses; never assume.
 - Ownership is not in the data; use it only if pasted.
 
 ## Default path (a slate of 6 to 12 games is 60 to 240 credits; ask before pulling more than 100)
