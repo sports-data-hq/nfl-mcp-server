@@ -33,7 +33,7 @@ Every tool works the same way: POST https://mcp.endzoneapi.com/v1/<tool>, JSON i
 ## EndzoneAPI at a glance
 
 - NFL data and odds API: NFL player props by sportsbook since 2023, plus play-by-play with EPA, stats and odds. REST and MCP.
-- 34 tools (33 on the free plan; get_prop_projections needs a paid plan). Each call costs 1 to 25 credits; the table below has every price.
+- 39 tools (38 on the free plan; get_prop_projections needs a paid plan). Each call costs 1 to 25 credits; the table below has every price.
 - Free: 500 credits every month, no card. Plans: Starter $19/month (10,000 credits), Pro $49/month (30,000 credits), Scale $149/month (125,000 credits), Business $299/month (300,000 credits). Top-ups: 400 credits per $1, from $5.
 - MCP server: https://mcp.endzoneapi.com/mcp?key=YOUR_API_KEY (or the key in an `x-api-key` header; Claude and ChatGPT connect with a sign-in instead)
 - REST: POST https://mcp.endzoneapi.com/v1/<tool> with your key in an `x-api-key` header and the arguments as a JSON body.
@@ -45,10 +45,10 @@ Every tool works the same way: POST https://mcp.endzoneapi.com/v1/<tool>, JSON i
 | Credits | Tools |
 | --- | --- |
 | 1 | list_teams, get_data_status |
-| 2 | get_standings, get_schedule, search_players, get_injuries, get_depth_chart |
-| 5 | get_games, get_team_stats, get_player_stats, get_player_leaders, get_snap_counts, get_advanced_stats, get_fourth_down, get_playoff_projections, get_live_win_probability, get_game_probabilities, get_line_at_time, get_rest_and_travel, get_bracket_forecast |
-| 10 | get_plays, get_odds, get_game_detail, get_head_to_head, get_player_props, get_alt_lines, get_prop_history, get_prop_movement, get_alt_player_props, get_market_odds, get_prop_probabilities |
-| 25 | get_prop_projections (paid plans), get_line_movement, get_prop_backtest |
+| 2 | get_ratings, get_standings, get_schedule, search_players, get_injuries, get_depth_chart, get_rankings |
+| 5 | get_team_stats, get_games, get_player_stats, get_player_leaders, get_fantasy_points, get_snap_counts, get_advanced_stats, get_line_at_time, get_line_vs_close, get_rest_and_travel, get_game_probabilities, get_fourth_down, get_live_win_probability, get_bracket_forecast, get_playoff_projections |
+| 10 | get_game_detail, get_head_to_head, get_plays, get_odds, get_player_props, get_prop_history, get_prop_movement, get_alt_lines, get_alt_player_props, get_market_odds, get_prop_probabilities, get_fair_prices |
+| 25 | get_line_movement, get_prop_backtest, get_prop_projections (paid plans) |
 
 - get_player_props: 10 credits a game before it starts and 20 once it has been played (accounts opened before October 30 2026 pay 10 for every game).
 - get_prop_history: 10 credits for every 25 games already played that a call covers, and at least 10 a call (accounts opened before November 1 2026 pay 10 a call).
